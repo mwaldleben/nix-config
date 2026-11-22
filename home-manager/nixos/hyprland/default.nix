@@ -35,6 +35,7 @@ in
           disable_hyprland_logo = true;
           disable_splash_rendering = true;
           disable_autoreload = true;
+          allow_session_lock_restore = true;
           background_color = color "base";
         };
         input = {
