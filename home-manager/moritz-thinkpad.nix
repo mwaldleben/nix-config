@@ -91,6 +91,7 @@
           ".config/nvim"
           ".config/syncthing"
           ".config/Signal"
+          ".config/herdr"
         ];
       };
     };
