@@ -103,7 +103,7 @@ in
         (exec "XF86AudioRaiseVolume" "${pactl} set-sink-volume @DEFAULT_SINK@ +5%")
         (exec "XF86AudioLowerVolume" "${pactl} set-sink-volume @DEFAULT_SINK@ -5%")
         (exec "XF86AudioMute" "${pactl} set-sink-mute @DEFAULT_SINK@ toggle")
-        (exec "XF86AudioMicMute" "${amixer} -c Generic_1 sset Capture toggle")
+        (exec "XF86AudioMicMute" "${pactl} set-source-mute @DEFAULT_SOURCE@ toggle; ${amixer} -c Generic_1 sset Capture toggle")
 
         # brightness control
         (exec "XF86MonBrightnessUp" "${brightnessctl} s 5%+")
