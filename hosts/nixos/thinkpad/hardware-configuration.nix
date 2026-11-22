@@ -18,7 +18,6 @@
   ];
   boot.initrd.kernelModules = [ "amdgpu" ];
   boot.initrd.systemd = {
-    enable = true;
     services.wipe-file-systems = {
       unitConfig.DefaultDependencies = false;
       serviceConfig.Type = "oneshot";
