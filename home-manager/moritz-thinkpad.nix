@@ -27,7 +27,6 @@
     ./nixos/kanshi.nix
     ./nixos/mako.nix
     ./nixos/pi.nix
-    ./nixos/syncthing.nix
     ./nixos/udiskie.nix
   ];
 
@@ -89,7 +88,6 @@
           ".claude"
           ".config/MusicBrainz"
           ".config/nvim"
-          ".config/syncthing"
           ".config/Signal"
           ".config/herdr"
         ];
