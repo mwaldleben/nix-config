@@ -68,6 +68,7 @@ in
         logout_cmd = hyprshutdown null;
         shutdown_cmd = hyprshutdown "poweroff";
         reboot_cmd = hyprshutdown "reboot";
+        suspend_cmd = "${pkgs.systemd}/bin/systemctl suspend-then-hibernate";
       };
     };
   };
