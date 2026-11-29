@@ -9,6 +9,8 @@
         defaultBranch = "main";
       };
       pull.rebase = false;
+      push.autoSetupRemote = true;
+      diff.algorithm = "histogram";
       user = {
         email = "moritz@waldleben.ch";
         name = "Moritz Waldleben";
@@ -17,5 +19,10 @@
       commit.gpgSign = true;
       gpg.program = "${pkgs.gnupg}/bin/gpg2";
     };
+  };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
   };
 }
