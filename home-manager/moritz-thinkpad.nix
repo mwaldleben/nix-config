@@ -26,6 +26,7 @@
     ./nixos/gpg.nix
     ./nixos/kanshi.nix
     ./nixos/mako.nix
+    ./nixos/mpv.nix
     ./nixos/pi.nix
     ./nixos/udiskie.nix
   ];
@@ -43,7 +44,6 @@
     picard # music tagger
 
     # cli tools and utils
-    mpv # media player
     playerctl # media player controller
     signal-desktop # messaging app
     yt-dlp # video downloader
