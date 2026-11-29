@@ -54,7 +54,6 @@
       extensions = {
         packages = with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
           browserpass
-          duckduckgo-privacy-essentials
           ublock-origin
           firefox-color
           dictionary-german
@@ -66,9 +65,6 @@
         "browser.startup.homepage" = "https://duckduckgo.com";
         "browser.startup.page" = 3;
         "browser.search.region" = "CH";
-        "browser.search.isUS" = false;
-        "distribution.searchplugins.defaultLocale" = "de-CH";
-        "general.useragent.locale" = "de-CH";
         "sidebar.verticalTabs" = true;
       };
     };
