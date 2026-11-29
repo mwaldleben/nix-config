@@ -59,7 +59,7 @@ in
         }
         {
           monitor = "";
-          text = "cmd[update:43200000] LC_TIME=C ${date} '+%A, %d %B %Y'";
+          text = "cmd[update:3600000] LC_TIME=C ${date} '+%A, %d %B %Y'";
           color = "$accent";
           font_size = 25;
           position = "0, 120";
