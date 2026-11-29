@@ -10,7 +10,6 @@
     ./common/neovim.nix
     ./common/ssh.nix
     ./common/uv.nix
-    ./common/zellij.nix
     ./common/zsh.nix
     ./nixos/hyprland
     ./nixos/ashell.nix
