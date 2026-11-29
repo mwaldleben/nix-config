@@ -15,14 +15,11 @@ in
       // openWith "mpv.desktop" "audio/mpeg audio/flac audio/ogg video/mp4 video/webm video/x-matroska"
       // {
         "text/plain" = "nvim.desktop";
-        "application/pdf" = "zathura.desktop";
+        "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
         "text/html" = "firefox.desktop";
         "x-scheme-handler/http" = "firefox.desktop";
         "x-scheme-handler/https" = "firefox.desktop";
       };
-    associations.added = {
-      "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
-    };
   };
 
   xdg = {
