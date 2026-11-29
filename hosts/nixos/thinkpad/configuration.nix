@@ -132,7 +132,7 @@
     };
   };
 
-  systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "5h";
 
   system.stateVersion = "26.05";
 }
