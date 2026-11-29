@@ -37,6 +37,7 @@ in
       };
       appearance = {
         scale_factor = 1;
+        opacity.bar = 0.6;
         bar = {
           surface = "solid";
           radius = "md";
