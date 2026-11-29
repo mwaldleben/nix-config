@@ -7,6 +7,7 @@
     ./common/ghostty.nix
     ./common/git.nix
     ./common/github.nix
+    ./common/herdr.nix
     ./common/neovim.nix
     ./common/ssh.nix
     ./common/uv.nix
