@@ -2,6 +2,7 @@
 {
   imports = [
     ./common/catppuccin.nix
+    ./common/direnv.nix
     ./common/firefox.nix
     ./common/font.nix
     ./common/ghostty.nix

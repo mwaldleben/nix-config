@@ -7,6 +7,7 @@
 {
   imports = [
     ./common/catppuccin.nix
+    ./common/direnv.nix
     ./common/git.nix
     ./common/herdr.nix
     ./common/neovim.nix
