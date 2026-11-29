@@ -16,6 +16,9 @@ in
       general = {
         hide_cursor = true;
       };
+      animations = {
+        enabled = false;
+      };
       background = {
         monitor = "";
         path = "${config.xdg.dataHome}/wallpaper.jpg";
