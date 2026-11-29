@@ -42,7 +42,9 @@
 
       # custom prompt
       prompt_nix_shell() {
-        if [[ -n "$IN_NIX_SHELL" ]]; then
+        if [[ -n "$DIRENV_DIR" ]]; then
+          echo -n "%F{yellow}(direnv)%f "
+        elif [[ -n "$IN_NIX_SHELL" ]]; then
           echo -n "%F{yellow}(nix-shell)%f "
         fi
       }
