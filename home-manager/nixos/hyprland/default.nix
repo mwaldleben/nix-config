@@ -12,6 +12,13 @@ in
 
   services.hyprpolkitagent.enable = true;
 
+  # start hyprland after login on tty1
+  programs.zsh.profileExtra = lib.mkAfter ''
+    if [[ -z $WAYLAND_DISPLAY && $TTY == /dev/tty1 ]]; then
+      exec ${config.wayland.windowManager.hyprland.package}/bin/start-hyprland
+    fi
+  '';
+
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = true;
