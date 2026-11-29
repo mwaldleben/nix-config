@@ -89,6 +89,8 @@
           ".config/MusicBrainz"
           ".config/nvim"
           ".config/Signal"
+          ".config/darktable"
+          ".config/libreoffice"
           ".config/herdr"
         ];
       };
