@@ -42,10 +42,10 @@
     libreoffice # office suite
     darktable # photo editor
     picard # music tagger
+    signal-desktop # messaging app
 
     # cli tools and utils
     playerctl # media player controller
-    signal-desktop # messaging app
     yt-dlp # video downloader
     android-file-transfer # transfer files to/from android
     hyprshot # screenshot utility
