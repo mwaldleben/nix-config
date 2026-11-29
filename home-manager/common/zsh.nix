@@ -5,6 +5,8 @@
   ...
 }:
 {
+  home.sessionVariables.EDITOR = "nvim";
+
   programs.zsh = {
     enable = true;
     dotDir = "${config.xdg.configHome}/zsh";
@@ -13,16 +15,16 @@
     plugins = [
       {
         name = "zsh-nix-shell";
-        file = "nix-shell.plugin.zsh";
-        src = pkgs.fetchFromGitHub {
-          owner = "chisui";
-          repo = "zsh-nix-shell";
-          rev = "v0.8.0";
-          sha256 = "1lzrn0n4fxfcgg65v0qhnj7wnybybqzs4adz7xsrkgmcsr0ii8b7";
-        };
+        file = "share/zsh-nix-shell/nix-shell.plugin.zsh";
+        src = pkgs.zsh-nix-shell;
       }
     ];
-    shellAliases = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+    shellAliases = {
+      ls = "ls --color=auto";
+      ll = "ls -l --color=auto";
+      vim = "nvim";
+    }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       zathura = "zathura --fork > /dev/null 2>&1";
     };
     history.path = "${config.xdg.stateHome}/zsh/history";
@@ -30,17 +32,9 @@
       # share history between open terminals
       setopt share_history
 
-      # default aliases
-      alias ls="ls --color=auto"
-      alias ll="ls -l --color=auto"
-      alias vim="nvim"
-
       # vim bindings
       bindkey -v
       bindkey -v '^?' backward-delete-char # in vi backspace binding is different 
-
-      # exports
-      export EDITOR=nvim
 
       # history search
       bindkey "^p" history-beginning-search-backward
