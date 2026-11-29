@@ -7,7 +7,6 @@
 
   nix = {
     settings = {
-      auto-optimise-store = true;
       experimental-features = [
         "nix-command"
         "flakes"
@@ -19,5 +18,6 @@
       dates = "weekly";
       options = "--delete-older-than 7d";
     };
+    optimise.automatic = true;
   };
 }
