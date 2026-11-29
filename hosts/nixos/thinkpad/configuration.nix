@@ -53,8 +53,6 @@
     gcc
     python3
     ripgrep
-    sops
-    ssh-to-age
     unzip
     wget
     zip

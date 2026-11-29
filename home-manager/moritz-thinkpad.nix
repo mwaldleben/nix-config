@@ -58,8 +58,6 @@
     wl-clipboard # wayland clipboard utilities
     tree-sitter # parser generator for code in editor
     nodejs # javascript runtime
-    cargo # rust package manager
-    openjdk # java development kit
     claude-code # anthropics agent harness
 
     # personal scripts (pkgs directory)
