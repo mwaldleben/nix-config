@@ -65,6 +65,11 @@ in
       media_player = {
         max_text_length = 40;
       };
+      osd = {
+        enabled = true;
+        show_volume_percentage = true;
+        show_brightness_percentage = true;
+      };
       settings = {
         logout_cmd = hyprshutdown null;
         shutdown_cmd = hyprshutdown "poweroff";

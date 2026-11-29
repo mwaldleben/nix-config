@@ -41,25 +41,34 @@ let
       dispatcher
     ];
   };
-  mouseBind = keys: dispatcher: {
+  bindWith = options: keys: dispatcher: {
     _args = [
       keys
       dispatcher
-      { mouse = true; }
+      options
     ];
   };
+  mouseBind = bindWith { mouse = true; };
   exec = keys: cmd: bind keys (dsp "exec_cmd" cmd);
+  # also active on the lock screen
+  execLocked = keys: cmd: bindWith { locked = true; } keys (dsp "exec_cmd" cmd);
+  execRepeat =
+    keys: cmd:
+    bindWith {
+      locked = true;
+      repeating = true;
+    } keys (dsp "exec_cmd" cmd);
 in
 {
   wayland.windowManager.hyprland.settings = {
     bind =
       let
         amixer = "${pkgs.alsa-utils}/bin/amixer";
-        brightnessctl = "${pkgs.brightnessctl}/bin/brightnessctl";
+        ashell = "${config.programs.ashell.package}/bin/ashell";
         firefox = "${config.programs.firefox.package}/bin/firefox";
         fuzzel = "${config.programs.fuzzel.package}/bin/fuzzel";
         hyprshot = "${pkgs.hyprshot}/bin/hyprshot";
-        pactl = "${pkgs.pulseaudio}/bin/pactl";
+        playerctl = "${pkgs.playerctl}/bin/playerctl";
         hyprlock = "${config.programs.hyprlock.package}/bin/hyprlock";
         pidof = "${pkgs.procps}/bin/pidof";
         lock = "${pidof} hyprlock || ${hyprlock}";
@@ -98,16 +107,22 @@ in
         (exec "SUPER + d" "${makoctl} dismiss")
 
         # volume control
-        (exec "SUPER + Up" "${pactl} set-sink-volume @DEFAULT_SINK@ +5%")
-        (exec "SUPER + Down" "${pactl} set-sink-volume @DEFAULT_SINK@ -5%")
-        (exec "XF86AudioRaiseVolume" "${pactl} set-sink-volume @DEFAULT_SINK@ +5%")
-        (exec "XF86AudioLowerVolume" "${pactl} set-sink-volume @DEFAULT_SINK@ -5%")
-        (exec "XF86AudioMute" "${pactl} set-sink-mute @DEFAULT_SINK@ toggle")
-        (exec "XF86AudioMicMute" "${pactl} set-source-mute @DEFAULT_SOURCE@ toggle; ${amixer} -c Generic_1 sset Capture toggle")
+        (execRepeat "SUPER + Up" "${ashell} msg volume-up")
+        (execRepeat "SUPER + Down" "${ashell} msg volume-down")
+        (execRepeat "XF86AudioRaiseVolume" "${ashell} msg volume-up")
+        (execRepeat "XF86AudioLowerVolume" "${ashell} msg volume-down")
+        (execLocked "XF86AudioMute" "${ashell} msg volume-toggle-mute")
+        (execLocked "XF86AudioMicMute" "${ashell} msg microphone-toggle-mute; ${amixer} -c Generic_1 sset Capture toggle")
+
+        # media control
+        (execLocked "XF86AudioPlay" "${playerctl} play-pause")
+        (execLocked "XF86AudioPause" "${playerctl} play-pause")
+        (execLocked "XF86AudioNext" "${playerctl} next")
+        (execLocked "XF86AudioPrev" "${playerctl} previous")
 
         # brightness control
-        (exec "XF86MonBrightnessUp" "${brightnessctl} s 5%+")
-        (exec "XF86MonBrightnessDown" "${brightnessctl} s 5%-")
+        (execRepeat "XF86MonBrightnessUp" "${ashell} msg brightness-up")
+        (execRepeat "XF86MonBrightnessDown" "${ashell} msg brightness-down")
 
         # screenshots
         (exec "Print" "${hyprshot} -m output")
