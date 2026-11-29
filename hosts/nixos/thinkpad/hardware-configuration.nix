@@ -50,7 +50,6 @@
   };
   boot.kernelModules = [ ];
   boot.kernelParams = [
-    "initcall_blacklist=acpi_cpufreq_init"
     "acpi_backlight=native"
   ];
   boot.extraModulePackages = [ ];
