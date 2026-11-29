@@ -64,7 +64,10 @@
     ];
   };
 
-  boot.initrd.luks.devices."enc".device = "/dev/disk/by-label/root_enc";
+  boot.initrd.luks.devices."enc" = {
+    device = "/dev/disk/by-label/root_enc";
+    allowDiscards = true;
+  };
 
   fileSystems."/nix" = {
     device = "/dev/disk/by-label/root";
