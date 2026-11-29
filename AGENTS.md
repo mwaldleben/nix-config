@@ -11,7 +11,7 @@ home-manager switch --flake .#moritz@wsl           # wsl
 nix fmt                     # formatter: nixfmt-tree
 nix flake check --no-build  # evaluate all configurations
 nix build --no-link .#nixosConfigurations.thinkpad.config.system.build.toplevel  # test build without switching
-sops hosts/nixos/thinkpad/secrets.yaml  # edit encrypted secrets
+sops hosts/nixos/thinkpad/secrets.yaml  # edit encrypted secrets (sops comes from the dev shell)
 ```
 
 ## Repository Structure
@@ -28,7 +28,7 @@ home-manager/
   moritzwaldleben-macbook.nix          # darwin user profile entry point
   moritz-wsl.nix                       # standalone home-manager on WSL (single-user nix, no systemd)
   common/                              # cross-platform: zsh, git, ghostty, herdr, neovim, fonts, ssh, firefox
-  nixos/                               # NixOS-only: hyprland, ashell, gtk, fuzzel, sops, pi, services
+  nixos/                               # NixOS-only: hyprland, ashell, gtk, fuzzel, pi, services
   wallpapers/                          # default.jpg (tracked), custom.jpg (gitignored override)
 overlays/default.nix                   # additions (custom pkgs) + modifications
 pkgs/                                  # custom packages (backup script), available as pkgs.<name> via overlay
@@ -54,12 +54,15 @@ When adding stateful programs, you MUST add their directories to:
 - **System:** `hosts/nixos/common/impermanence.nix` (`environment.persistence."/persist".directories`)
 - **User:** `home-manager/moritz-thinkpad.nix` (`home.persistence."/persist".directories` / `.files`)
 
+## Dev Shell
+
+`nix develop`, or automatically through direnv (`.envrc`): nixfmt-tree, sops, ssh-to-age.
+
 ## Secrets
 
 SOPS + age via `sops-nix`. All secrets in `hosts/nixos/thinkpad/secrets.yaml`. Age key derived from SSH host key at `/persist/etc/ssh/ssh_host_ed25519_key`.
 
 - System secrets (user passwords): `hosts/nixos/thinkpad/configuration.nix`
-- Home-manager sops setup: `home-manager/nixos/sops.nix` (no secrets defined there currently)
 - `users.mutableUsers = false` -- passwords can only be changed via sops.
 
 ## Theming
