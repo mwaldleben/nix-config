@@ -58,6 +58,16 @@
 
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
 
+      devShells = forAllSystems (system: {
+        default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
+          packages = with nixpkgs.legacyPackages.${system}; [
+            nixfmt-tree
+            sops
+            ssh-to-age
+          ];
+        };
+      });
+
       overlays = import ./overlays { inherit inputs; };
 
       nixosConfigurations = {
