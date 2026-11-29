@@ -18,6 +18,7 @@ in
         lock_cmd = "${pidof} hyprlock || ${hyprlock}";
         before_sleep_cmd = "${loginctl} lock-session";
         after_sleep_cmd = dpms "on";
+        inhibit_sleep = 3;
       };
 
       listener = [
