@@ -24,7 +24,6 @@
     ];
     shellAliases = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       zathura = "zathura --fork > /dev/null 2>&1";
-      h = "start-hyprland";
     };
     history.path = "${config.xdg.stateHome}/zsh/history";
     initContent = ''
