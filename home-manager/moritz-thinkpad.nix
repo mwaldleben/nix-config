@@ -21,7 +21,6 @@
     ./nixos/imv.nix
     ./nixos/pass.nix
     ./nixos/qt.nix
-    ./nixos/sops.nix
     ./nixos/xdg.nix
     ./nixos/zathura.nix
     ./nixos/gpg.nix
