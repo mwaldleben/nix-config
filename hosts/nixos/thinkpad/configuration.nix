@@ -55,7 +55,6 @@
     ripgrep
     sops
     ssh-to-age
-    trash-cli
     unzip
     wget
     zip

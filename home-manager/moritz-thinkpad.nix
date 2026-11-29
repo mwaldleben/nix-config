@@ -17,6 +17,7 @@
     ./nixos/batsignal.nix
     ./nixos/fuzzel.nix
     ./nixos/gtk.nix
+    ./nixos/gtrash.nix
     ./nixos/imv.nix
     ./nixos/pass.nix
     ./nixos/qt.nix
