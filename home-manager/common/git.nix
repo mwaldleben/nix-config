@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, ... }:
 {
   programs.gpg.enable = true; # needed for commit signing
 
@@ -17,7 +17,7 @@
         signingKey = "9EF57D12FE49D907!";
       };
       commit.gpgSign = true;
-      gpg.program = "${pkgs.gnupg}/bin/gpg2";
+      gpg.program = "${config.programs.gpg.package}/bin/gpg2";
     };
   };
 
