@@ -45,19 +45,6 @@
     neededForUsers = true;
   };
 
-  # no password for sudo commands
-  security.sudo.extraRules = [
-    {
-      users = [ "moritz" ];
-      commands = [
-        {
-          command = "ALL";
-          options = [ "NOPASSWD" ];
-        }
-      ];
-    }
-  ];
-
   # PAM must be configured for screen saver
   security.pam.services.hyprlock = { };
 

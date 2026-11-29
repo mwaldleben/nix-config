@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs.zsh = {
     enable = true;
@@ -17,19 +22,12 @@
         };
       }
     ];
-    shellAliases =
-      if pkgs.stdenv.hostPlatform.isDarwin then
-        {
-          nrs = "sudo -H nix run nix-darwin -- switch --flake .";
-        }
-      else
-        {
-          nrs = "sudo nixos-rebuild --flake . switch";
-          zathura = "zathura --fork > /dev/null 2>&1";
-          h = "start-hyprland";
-          # btrfs workaround for trash-cli, https://github.com/andreafrancia/trash-cli/issues/300#issuecomment-1786065185
-          trash = "TRASH_ENABLE_HOME_FALLBACK=1 trash-put --home-fallback";
-        };
+    shellAliases = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+      zathura = "zathura --fork > /dev/null 2>&1";
+      h = "start-hyprland";
+      # btrfs workaround for trash-cli, https://github.com/andreafrancia/trash-cli/issues/300#issuecomment-1786065185
+      trash = "TRASH_ENABLE_HOME_FALLBACK=1 trash-put --home-fallback";
+    };
     history.path = "${config.xdg.stateHome}/zsh/history";
     initContent = ''
       # share history between open terminals

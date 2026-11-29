@@ -5,8 +5,9 @@ NixOS + nix-darwin flake managing a personal ThinkPad (NixOS), a work MacBook (m
 ## Build Commands
 
 ```bash
-nrs                         # alias: sudo nixos-rebuild --flake . switch (on darwin: nix run nix-darwin -- switch)
-hs                          # alias (WSL only): home-manager switch --flake .#moritz@wsl
+nixos-rebuild switch --flake . --sudo              # thinkpad
+sudo -H nix run nix-darwin -- switch --flake .     # macbook
+home-manager switch --flake .#moritz@wsl           # wsl
 nix fmt                     # formatter: nixfmt-tree
 nix flake check --no-build  # evaluate all configurations
 nix build --no-link .#nixosConfigurations.thinkpad.config.system.build.toplevel  # test build without switching

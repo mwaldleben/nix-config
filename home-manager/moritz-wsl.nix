@@ -18,7 +18,6 @@
   programs = {
     home-manager.enable = true;
     zsh = {
-      shellAliases.hs = lib.mkForce "home-manager switch --flake .#moritz@wsl";
       # start herdr in interactive shells, unless already inside it
       initContent = lib.mkOrder 1500 ''
         if [[ -o interactive && -z $HERDR_ENV ]]; then
