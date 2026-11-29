@@ -88,6 +88,8 @@
 
   programs.nix-ld.enable = true;
 
+  services.btrfs.autoScrub.enable = true;
+
   services.upower = {
     enable = true;
     criticalPowerAction = "Hibernate";
