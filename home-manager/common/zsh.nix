@@ -32,10 +32,6 @@
       # share history between open terminals
       setopt share_history
 
-      # vim bindings
-      bindkey -v
-      bindkey -v '^?' backward-delete-char # in vi backspace binding is different 
-
       # history search
       bindkey "^p" history-beginning-search-backward
       bindkey "^n" history-beginning-search-forward
