@@ -11,6 +11,7 @@
     enable = true;
     dotDir = "${config.xdg.configHome}/zsh";
     autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
     enableCompletion = true;
     plugins = [
       {
@@ -31,6 +32,7 @@
     initContent = ''
       # share history between open terminals
       setopt share_history
+      setopt hist_ignore_all_dups
 
       # history search
       bindkey "^p" history-beginning-search-backward
