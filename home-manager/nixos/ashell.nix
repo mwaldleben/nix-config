@@ -71,6 +71,7 @@ in
         show_brightness_percentage = true;
       };
       settings = {
+        max_volume = 150;
         logout_cmd = hyprshutdown null;
         shutdown_cmd = hyprshutdown "poweroff";
         reboot_cmd = hyprshutdown "reboot";
