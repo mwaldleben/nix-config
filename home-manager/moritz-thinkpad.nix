@@ -15,6 +15,7 @@
     ./nixos/hyprland
     ./nixos/ashell.nix
     ./nixos/batsignal.nix
+    ./nixos/beets.nix
     ./nixos/fuzzel.nix
     ./nixos/gtk.nix
     ./nixos/gtrash.nix
@@ -41,12 +42,12 @@
     lollypop # music player
     libreoffice # office suite
     darktable # photo editor
-    picard # music tagger
     signal-desktop # messaging app
 
     # cli tools and utils
     playerctl # media player controller
     yt-dlp # video downloader
+    slsk-batchdl # audio downloader
     android-file-transfer # transfer files to/from android
     hyprshot # screenshot utility
     brightnessctl # screen brightness control
@@ -80,16 +81,16 @@
           ".password-store"
           ".gnupg"
           ".ssh"
-          ".config/mozilla/firefox"
           ".pi"
-          ".pi-lens"
           ".claude"
-          ".config/MusicBrainz"
           ".config/nvim"
           ".config/Signal"
+          ".config/mozilla/firefox"
           ".config/darktable"
           ".config/libreoffice"
           ".config/herdr"
+          ".config/beets"
+          ".config/sldl"
         ];
       };
     };
