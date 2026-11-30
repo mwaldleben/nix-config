@@ -1,7 +1,5 @@
 { config, ... }:
 {
-  programs.gpg.enable = true; # needed for commit signing
-
   programs.git = {
     enable = true;
     settings = {
@@ -14,10 +12,10 @@
       user = {
         email = "moritz@waldleben.ch";
         name = "Moritz Waldleben";
-        signingKey = "9EF57D12FE49D907!";
+        signingKey = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
       };
       commit.gpgSign = true;
-      gpg.program = "${config.programs.gpg.package}/bin/gpg2";
+      gpg.format = "ssh";
     };
   };
 
