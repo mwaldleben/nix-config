@@ -2,6 +2,7 @@
 {
   imports = [
     ./common/catppuccin.nix
+    ./common/claude-code.nix
     ./common/direnv.nix
     ./common/firefox.nix
     ./common/font.nix
@@ -57,7 +58,6 @@
     wl-clipboard # wayland clipboard utilities
     tree-sitter # parser generator for code in editor
     nodejs # javascript runtime
-    claude-code # anthropics agent harness
 
     # personal scripts (pkgs directory)
     backup # system backup script
