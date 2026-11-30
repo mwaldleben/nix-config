@@ -13,6 +13,7 @@
     ./common/ssh.nix
     ./common/uv.nix
     ./common/zsh.nix
+    ./darwin/karabiner.nix
   ];
 
   programs = {
