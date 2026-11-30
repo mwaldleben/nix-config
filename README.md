@@ -35,7 +35,7 @@ configuration. On NixOS, I rely on the
 | Editor               | neovim (managed in a separate [repo](https://github.com/mwaldleben/nvim)) |
 | Browser              | Firefox                                                                   |
 | Application launcher | fuzzel                                                                    |
-| Password manager     | pass with GPG key stored on a YubiKey                                     |
+| Password manager     | Bitwarden                                                                 |
 | Notifications        | mako                                                                      |
 | PDF reader           | zathura                                                                   |
 | Image viewer         | imv                                                                       |

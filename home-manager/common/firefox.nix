@@ -5,11 +5,6 @@
   ...
 }:
 {
-  programs.browserpass = {
-    enable = true;
-    browsers = [ "firefox" ];
-  };
-
   programs.firefox = {
     enable = true;
     package = (
@@ -53,7 +48,7 @@
       };
       extensions = {
         packages = with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
-          browserpass
+          bitwarden
           ublock-origin
           firefox-color
           dictionary-german

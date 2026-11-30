@@ -20,7 +20,6 @@
     ./nixos/gtk.nix
     ./nixos/gtrash.nix
     ./nixos/imv.nix
-    ./nixos/pass.nix
     ./nixos/qt.nix
     ./nixos/xdg.nix
     ./nixos/zathura.nix
@@ -43,6 +42,7 @@
     libreoffice # office suite
     darktable # photo editor
     signal-desktop # messaging app
+    bitwarden-desktop # password manager
 
     # cli tools and utils
     playerctl # media player controller
@@ -78,13 +78,13 @@
           "pictures"
           "other"
           ".local"
-          ".password-store"
           ".gnupg"
           ".ssh"
           ".pi"
           ".claude"
           ".config/nvim"
           ".config/Signal"
+          ".config/Bitwarden"
           ".config/mozilla/firefox"
           ".config/darktable"
           ".config/libreoffice"
