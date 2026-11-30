@@ -77,7 +77,6 @@
           "pictures"
           "other"
           ".local"
-          ".gnupg"
           ".ssh"
           ".pi"
           ".claude"
