@@ -50,7 +50,7 @@ in
         };
         input = {
           kb_layout = "us,ch";
-          kb_options = "caps:escape,grp:switch,grp:ctrls_toggle";
+          kb_options = "grp:switch,grp:ctrls_toggle";
           touchpad = {
             disable_while_typing = true;
           };

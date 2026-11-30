@@ -10,6 +10,7 @@
     ../common/dconf.nix
     ../common/fwupd.nix
     ../common/impermanence.nix
+    ../common/kanata.nix
     ../common/locale.nix
     ../common/networking.nix
     ../common/nix.nix
