@@ -16,7 +16,6 @@
   environment.systemPackages = with pkgs; [
     entr
     git
-    gnupg
     ripgrep
     trash-cli
     unzip

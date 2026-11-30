@@ -23,7 +23,6 @@
     ./nixos/qt.nix
     ./nixos/xdg.nix
     ./nixos/zathura.nix
-    ./nixos/gpg.nix
     ./nixos/kanshi.nix
     ./nixos/mako.nix
     ./nixos/mpv.nix
