@@ -19,6 +19,7 @@ in
         "ctrl+shift+v=paste_from_clipboard"
         "super+v=paste_from_clipboard"
       ];
+      macos-option-as-alt = "left";
       macos-titlebar-style = "hidden";
       maximize = true;
       resize-overlay = "never";
