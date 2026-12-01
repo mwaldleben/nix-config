@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   inputs,
   config,
@@ -7,31 +8,27 @@
 {
   programs.firefox = {
     enable = true;
-    package = (
-      pkgs.firefox.override {
-        # workaround: programs.firefox.policies doesn't seem to work
-        extraPolicies = {
-          DefaultDownloadDirectory = "${config.home.homeDirectory}/downloads";
-          DisableFirefoxAccounts = true;
-          DisplayBookmarksToolbar = "always";
-          DisableFirefoxStudies = true;
-          DisablePocket = true;
-          DisableTelemetry = true;
-          FirefoxHome = {
-            Search = true;
-            Pocket = false;
-            Snippets = false;
-            TopSites = false;
-            Highlights = false;
-          };
-          GenerativeAI = false;
-          NoDefaultBookmarks = true;
-          OfferToSaveLogins = false;
-          PasswordManagerEnabled = false;
-          ExtensionUpdate = true;
-        };
-      }
-    );
+    # firefox is installed with homebrew on macos
+    package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
+    policies = {
+      DefaultDownloadDirectory = "${config.home.homeDirectory}/downloads";
+      DisableFirefoxAccounts = true;
+      DisplayBookmarksToolbar = "always";
+      DisableFirefoxStudies = true;
+      DisableTelemetry = true;
+      FirefoxHome = {
+        Search = true;
+        Pocket = false;
+        Snippets = false;
+        TopSites = false;
+        Highlights = false;
+      };
+      GenerativeAI.Enabled = false;
+      NoDefaultBookmarks = true;
+      OfferToSaveLogins = false;
+      PasswordManagerEnabled = false;
+      ExtensionUpdate = true;
+    };
     profiles.default = {
       isDefault = true;
       search = {

@@ -5,6 +5,7 @@
 }:
 {
   imports = [
+    ../common/homebrew.nix
     ../common/nix.nix
     ../common/system.nix
   ];

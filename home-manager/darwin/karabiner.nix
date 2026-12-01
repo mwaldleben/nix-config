@@ -1,7 +1,6 @@
 { ... }:
 {
-  # the nix-darwin module is broken with v15
-  # karabiner is installed manually
+  # karabiner-elements is installed with homebrew
   xdg.configFile."karabiner/assets/complex_modifications/caps-lock.json".text = builtins.toJSON {
     title = "Caps Lock";
     rules = [
