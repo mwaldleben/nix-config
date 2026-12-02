@@ -10,7 +10,7 @@ in
     settings = {
       command = herdr;
       confirm-close-surface = false;
-      font-family = "monospace";
+      font-family = "CommitMono Nerd Font Mono";
       font-size = if pkgs.stdenv.hostPlatform.isDarwin then 15 else 13;
       keybind = [
         "clear"

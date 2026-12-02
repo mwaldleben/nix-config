@@ -12,7 +12,7 @@
         "Noto Color Emoji"
       ];
       monospace = [
-        "Hack Nerd Font Mono"
+        "CommitMono Nerd Font Mono"
         "Noto Color Emoji"
       ];
       emoji = [ "Noto Color Emoji" ];
@@ -20,7 +20,7 @@
   };
 
   home.packages = [
-    pkgs.nerd-fonts.hack
+    pkgs.nerd-fonts.commit-mono
     pkgs.liberation_ttf
     pkgs.noto-fonts-color-emoji
   ];
