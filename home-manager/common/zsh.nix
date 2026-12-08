@@ -13,6 +13,7 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     enableCompletion = true;
+    defaultKeymap = "emacs";
     plugins = [
       {
         name = "zsh-nix-shell";
